@@ -13,16 +13,14 @@ import (
 )
 
 type Result struct {
-	Device      string
-	InputSignal string
-	Ip          string
-	Model       string
-	Panel       string
-	//PowerStatus     string
+	Device          string
+	InputSignal     string
+	Ip              string
+	Model           string
+	Panel           string
 	SoftwareVersion string
-	//WorkTime        string
-	Mac     string
-	Timeout bool
+	Mac             string
+	Timeout         bool
 }
 
 type ResultMsg map[string]Result
@@ -80,16 +78,10 @@ func doCmdline() ResultMsg {
 
 	// payload inputsources
 	inputSource := []byte{0x02, 0x49, 0x4E, 0x50, 0x3A, 0x3F, 0x03}
-	// model
-	//model := []byte{0x02, 0x4D, 0x44, 0x54, 0x3A, 0x3F, 0x03}
 	//software version
 	softwareVersion := []byte{0x02, 0x46, 0x56, 0x52, 0x3A, 0x3F, 0x03}
 	// panel info
 	panelInfo := []byte{0x02, 0x50, 0x4E, 0x4C, 0x3A, 0x3F, 0x03}
-	// total work time
-	//workTime := []byte{0x02, 0x53, 0x53, 0x53, 0x3A, 0x3F, 0x03}
-	// Power Status
-	//powerStatus := []byte{0x02, 0x50, 0x57, 0x44, 0x3A, 0x3F, 0x03}
 
 	devices, err := getDevices()
 	if err != nil {
@@ -135,7 +127,6 @@ func runJob(devices conncook.Devices, payload ...[]byte) <-chan Result {
 				}
 			}
 			if err == nil {
-				//resp = resp[1 : len(resp)-1]
 				resultItem := Result{}
 				resultItem.Device = device
 				resultItem.Ip = deviceInfo.Ip
@@ -144,8 +135,6 @@ func runJob(devices conncook.Devices, payload ...[]byte) <-chan Result {
 				resultItem.InputSignal = inputSourcesMap[resp[0]]
 				resultItem.Panel = resp[1]
 				resultItem.SoftwareVersion = crate.ShortenString(resp[2], "(")
-				//resultItem.PowerStatus = resp[3]
-				//resultItem.WorkTime = resp[4]
 				resultItem.Timeout = false
 				resultChan <- resultItem
 			}

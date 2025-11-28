@@ -37,7 +37,7 @@ func Compact[T comparable](slice []T) []T {
 	return result
 }
 
-// remove all characters from string after and including occurence of specified char
+// ShortenString removes all characters from string after and including occurrences of specified char
 func ShortenString(input string, character string) string {
 	index := strings.Index(input, character) - 1
 	if index >= 0 {

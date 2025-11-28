@@ -11,7 +11,6 @@ type Device struct {
 	Ip    string `json:"ip"`
 	Mac   string `json:"mac"`
 	Model string `json:"model"`
-	//Android string `json:"android_version"`
 }
 
 // returns device information as map

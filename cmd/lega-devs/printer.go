@@ -39,12 +39,9 @@ func printList(w io.Writer, resultMsg ResultMsg) {
 		return
 	}
 
-	//devices := slices.Collect(maps.Keys(resultMsg))
 	slices.Sort(devices)
 	for _, device := range devices {
-		//if !resultMsg[device].Timeout {
 		fmt.Fprintln(w, device)
-		//}
 	}
 }
 
@@ -70,17 +67,12 @@ func printTabular(w io.Writer, resultMsg ResultMsg) {
 		"InputSignal",
 		"Model",
 		"Panel",
-		//"PowerStatus",
 		"SoftwareVersion",
-		//"WorkTime",
 		"Ip",
 		"MAC",
 	})
 
 	for _, device := range devices {
-		//if resultMsg[device].Timeout && !flagInclOff {
-		//	continue
-		//} else {
 		tw.AppendRow(table.Row{
 			device,
 			resultMsg[device].InputSignal,
@@ -90,7 +82,6 @@ func printTabular(w io.Writer, resultMsg ResultMsg) {
 			resultMsg[device].Ip,
 			resultMsg[device].Mac,
 		})
-		//}
 	}
 	tw.SortBy([]table.SortBy{{Name: "Device", Mode: table.AscAlphaNumeric}})
 

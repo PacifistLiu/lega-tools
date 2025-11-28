@@ -5,7 +5,7 @@ import (
 	"time"
 )
 
-// Conn estbalishes a TCP connection on port 500 to target IP
+// Conn establishes a TCP connection on port 5000 to target IP
 func Conn(ip string, payloads ...[]byte) ([]string, error) {
 	address := ip + ":5000"
 	response := []string{}

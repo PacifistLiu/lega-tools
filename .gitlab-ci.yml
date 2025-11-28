@@ -12,7 +12,7 @@ test-job:
   stage: test
   script:
     - echo "Running tests ..."
- 
+
 lint-job:
   stage: lint
   script:
