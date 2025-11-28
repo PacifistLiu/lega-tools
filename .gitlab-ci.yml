@@ -1,0 +1,23 @@
+variables:
+  GO_VERSION: "1.25.3"
+
+image: golang:${GO_VERSION}-alpine
+
+
+stages:
+  - test
+  - lint
+
+test-job:
+  stage: test
+  script:
+    - echo "Running tests ..."
+    - cd go
+    - go test ./...
+
+lint-job:
+  stage: lint
+  script:
+    - echo "Running lint ..."
+    - apk add golangci-lint
+    - golangci-lint run ./...
