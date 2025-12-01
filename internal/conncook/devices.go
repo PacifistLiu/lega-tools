@@ -52,7 +52,7 @@ func (d *Devices) Get() map[string]Device {
 	}
 	*d = m
 
-	js, err := json.Marshal(m)
+	js, err := json.MarshalIndent(m, "", "  ")
 	if err != nil {
 		log.Fatal(err)
 	}
