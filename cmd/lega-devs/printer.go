@@ -48,7 +48,7 @@ func printList(w io.Writer, resultMsg ResultMsg) {
 func printTabular(w io.Writer, resultMsg ResultMsg) {
 	devices := filterOfflineDevices(resultMsg)
 	if len(devices) == 0 {
-		fmt.Println("No devices found")
+		//fmt.Println("No devices found")
 		return
 	}
 
