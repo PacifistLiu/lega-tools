@@ -2,9 +2,9 @@
 
 LOGFILE="/tmp/legamaster_online.log"
 LOGFILE2="/tmp/legamaster_shutdown.log"
-TO="emanuel.herrmann@uni-ulm.de"
-FROM="noreply@uni-ulm.de"
-SUBJECT="[MDM-PROD] Legamaster Cronjob"
+TO="contact@domain.tld"
+FROM="sender@domain.tld"
+SUBJECT="lega cronjob"
 
 lega-devs -t > "$LOGFILE" 2>&1
 
